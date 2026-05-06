@@ -6,7 +6,7 @@ from app.core.database import get_db
 from app.core.security import decode_access_token
 from app.models.entities import User
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/token")
 
 
 def get_current_user(
@@ -26,4 +26,3 @@ def get_current_user(
             detail="User no longer exists",
         )
     return user
-
