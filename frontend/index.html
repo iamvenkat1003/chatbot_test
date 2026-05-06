@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chatbot API</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">C</div>
+          <div>
+            <h1>Chatbot</h1>
+            <p id="sessionLabel">Not signed in</p>
+          </div>
+        </div>
+
+        <section class="panel" id="authPanel">
+          <div class="tabs" role="tablist" aria-label="Authentication">
+            <button class="tab active" id="loginTab" type="button">Login</button>
+            <button class="tab" id="registerTab" type="button">Register</button>
+          </div>
+          <form id="authForm">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="8"
+              required
+            />
+
+            <button class="primary-action" type="submit">
+              <span aria-hidden="true">→</span>
+              <span id="authSubmitText">Login</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="panel signed-in-only hidden">
+          <div class="panel-header">
+            <h2>Conversations</h2>
+            <button class="icon-button" id="newChatButton" type="button" title="New chat">
+              +
+            </button>
+          </div>
+          <div class="conversation-list" id="conversationList"></div>
+        </section>
+
+        <section class="panel signed-in-only hidden">
+          <div class="panel-header">
+            <h2>Documents</h2>
+          </div>
+          <form id="uploadForm">
+            <input id="documentFile" type="file" accept=".txt,.md,.pdf" />
+            <button class="secondary-action" type="submit">
+              <span aria-hidden="true">↑</span>
+              Upload
+            </button>
+          </form>
+          <select id="documentSelect" aria-label="Uploaded documents">
+            <option value="">No document selected</option>
+          </select>
+        </section>
+
+        <button class="ghost-action signed-in-only hidden" id="logoutButton" type="button">
+          Log out
+        </button>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Application Chat</p>
+            <h2 id="conversationTitle">New conversation</h2>
+          </div>
+          <a href="/docs" target="_blank" rel="noreferrer">API Docs</a>
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite">
+          <div class="empty-state">
+            <h3>Ask anything</h3>
+            <p>Sign in, send a message, or upload a document and ask about it.</p>
+          </div>
+        </section>
+
+        <form class="composer" id="chatForm">
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="Message the chatbot..."
+            required
+          ></textarea>
+          <button class="send-button" type="submit" title="Send message">
+            <span aria-hidden="true">➤</span>
+          </button>
+        </form>
+
+        <form class="document-question signed-in-only hidden" id="documentQuestionForm">
+          <input
+            id="documentQuestion"
+            type="text"
+            placeholder="Ask a question about the selected document..."
+          />
+          <button class="secondary-action" type="submit">Ask document</button>
+        </form>
+      </main>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

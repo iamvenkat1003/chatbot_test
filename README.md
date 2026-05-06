@@ -26,6 +26,12 @@ Open the interactive API docs:
 http://localhost:8000/docs
 ```
 
+Open the browser app:
+
+```text
+http://localhost:8000
+```
+
 ## Environment
 
 ```bash
@@ -37,6 +43,7 @@ DATABASE_URL=sqlite:///./chatbot.db
 
 ## Main Endpoints
 
+- `GET /` - browser chatbot application
 - `POST /auth/register` - create an account
 - `POST /auth/login` - get an access token
 - `POST /chat` - send a chatbot message
